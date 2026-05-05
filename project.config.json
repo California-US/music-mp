@@ -1,7 +1,7 @@
 {
   "appid": "wx44fc67f64d62f144",
   "compileType": "miniprogram",
-  "libVersion": "3.7.12",
+  "libVersion": "3.8.12",
   "packOptions": {
     "ignore": [
       {
