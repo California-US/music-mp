@@ -1,0 +1,361 @@
+
+@import "/static/iconfont/iconfont.wxss";
+
+.bottomControl .musicInfo {
+  margin-left: 150rpx;
+  margin-right: 100rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-container {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-container.marquee-mode {
+  justify-content: flex-start;
+}
+
+.marquee-wrapper {
+  height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.marquee-mode .marquee-wrapper {
+  width: 85% !important;
+  max-width: 85% !important;
+  justify-content: flex-start;
+}
+
+.marquee-wrapper:not(.marquee-mode) {
+  width: 100%;
+}
+
+.marquee-content {
+  display: inline-flex;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 30rpx;
+  align-items: center;
+}
+
+.marquee-content:not(.animate) {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.marquee-fenge {
+  display: inline-block;
+  margin: 0 10rpx;
+  color: #787677;
+}
+
+.marquee-author {
+  display: inline-block;
+  color: #787677;
+}
+
+.marquee-item {
+  display: inline-flex;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.marquee-gap {
+  display: inline-block;
+  width: 100rpx;
+  flex-shrink: 0;
+}
+
+.marquee-content.animate {
+  animation: marquee-scroll 10s linear infinite;
+}
+
+.marquee-content.animate.paused {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-50% - 50rpx), 0, 0);
+  }
+}
+
+.bottomControl {
+  position: fixed;
+  display: flex;
+  bottom: 20rpx;
+  left: 30rpx;
+  right: 30rpx;
+  width: auto;
+  height: 120rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.45) 100%);
+  border: 2rpx solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1), 0 2rpx 8rpx rgba(0, 0, 0, 0.05), inset 0 1rpx 0 rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  margin-bottom:20rpx;
+}
+
+.bottomControl .cover{
+  position: absolute;
+  left: 30rpx;
+  height: 120rpx;
+  width: 120rpx;
+  z-index: 10;
+}
+
+.bottomControl .disc{
+  height: 100%;
+  width: 100%;
+}
+
+.bottomControl .musicCover {
+  width: 75%;
+  height: 75%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1rpx solid #eee;
+  transform: translate(-50%,-50%);
+  border-radius: 10rpx;
+  z-index: -1;
+}
+
+
+
+.controlButton {
+  position: absolute;
+  right: 30rpx;
+  z-index: 100;
+}
+
+.controlButton .iconfont{
+  font-size: 60rpx;
+  color: #323232;
+  line-height: 120rpx;
+}
+
+.icon-iconsMusicyemianbofangmoshiPlayList{
+  margin-left: 10rpx;
+}
+
+.bottomControlSwiper{
+  position: absolute;
+  top: 0%;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  /* overflow: none; */
+}
+
+.bottomControlSwiper .cover,
+.bottomControlSwiper .musicInfo {
+  pointer-events: auto;
+}
+
+.bottomControlSwiperItem {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+
+.musicList {
+  position: fixed;
+  bottom: 3vh;
+  left: 50%;
+  /* 通过位移隐藏列表框 */
+  transform: translate(-50%,58vh);
+  width: 95%;
+  height: 55vh;
+  border-radius: 40rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08), 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.5s;
+  z-index: 1000000;
+  /* display: block; */
+}
+
+.musicListTitle {
+  height: 8vh;
+  width: 100%;
+  font-size: 36rpx;
+  line-height: 8vh;
+  margin-left: 35rpx;
+  font-weight: 600;
+}
+
+.musicListLength{
+  font-size: 26rpx;
+  color:#a0a0a0;
+}
+
+.musicListSrcoll{
+  margin-left: 35rpx;
+  height: 47vh;
+  overflow-anchor: auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+.musicItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow-anchor: auto;
+  padding-right: 60rpx;
+  margin: 35rpx 0;
+}
+
+.musicItem:nth-child(1){
+  margin-top:0;
+}
+
+.fenge {
+  flex-shrink: 0;
+  margin: 0 15rpx;
+  font-size: 32rpx;
+  color:#a0a0a0;
+  display: flex;
+  align-items: center;
+  margin-top: 4rpx;
+}
+
+.musicItem .musicName {
+  flex-shrink: 1;
+  font-size: 30rpx;
+  height: auto;
+  line-height: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.musicItem .author {
+  padding-top: 6rpx;
+  flex: 0 1 auto;
+  max-width: 40%;
+  font-size: 22rpx;
+  color:#a0a0a0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.musicItem .button {
+  position: absolute;
+  color: #a0a0a0;
+  font-size: 50rpx;
+  top: 50%;
+  right: 10%;
+  transform: translateY(-50%);
+}
+
+.musicItem.active .nameWrap,
+.musicItem.active .nameWrap .musicName,
+.musicItem.active .nameWrap .alias {
+  color: #ff6400;
+}
+
+.musicItem.active .fenge {
+  color: #ff6400;
+}
+
+.musicItem.active .author {
+  color: #ff8c4d;
+}
+
+.musicItem .nameWrap {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 30rpx;
+}
+
+.musicItem .nameWrap .alias {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 30rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicItem .vipTag,
+.musicItem .trialTag {
+  margin-right: 8rpx;
+  padding: 1rpx 6rpx;
+  border: 1rpx solid #ff6400;
+  border-radius: 4rpx;
+  color: #ff6400;
+  font-size: 16rpx;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.musicItem .trialTag {
+  border-color: #ff6400;
+  color: #ff6400;
+}
+
+.musicItem .button-placeholder {
+  width: 60rpx;
+  flex-shrink: 0;
+}
+
+.maskLayer{
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.3);
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: none;
+}
+
+.isMaskLayerShow {
+  opacity:1;
+  display: block;
+}
+
+.isListShow {
+  transform: translate(-50%,0vh);
+  /* display: none; */
+}

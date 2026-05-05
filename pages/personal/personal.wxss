@@ -1,0 +1,202 @@
+page {
+  background: linear-gradient(180deg, #eef1f5, #e4e8ec);
+  height: 100%;
+}
+
+.personalContainer {
+  width: 100%;
+  /* margin-bottom: 12vh; */
+}
+
+.cover-container {
+  padding: 0 30rpx;
+  position: relative;
+  background: transparent;
+  padding-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 0;
+}
+
+.user-info .avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+.user-info .nickname {
+  margin-top: 24rpx;
+  font-size: 38rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.stats-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 20rpx;
+  padding-bottom: 20rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-item .stat-num {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.stat-item .stat-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+/* 个人内容区域 —— macOS 液态玻璃风格 */
+.personalContent {
+  margin-top: 40rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.45) 100%);
+  padding: 20rpx;
+  border-radius: 40rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08), 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 退出登录按钮 */
+.logOutBtn {
+  text-align: center;
+  color: #ff6400;
+  font-weight: 500;
+  padding: 30rpx 20rpx;
+}
+
+/* 最近播放记录 */
+.recentPlay {
+  overflow: hidden;
+}
+
+.recentScorll {
+  display: flex;
+  height: 250rpx;
+}
+
+.recentItem {
+  margin-right: 20rpx;
+  text-align: center;
+  margin: 20rpx 20rpx 0 10rpx;
+}
+
+.recentItem text {
+  font-size: 26rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  /* 设置对齐模式 */
+  -webkit-box-orient: vertical;
+  /* 设置多行行数 */
+  -webkit-line-clamp: 1;
+}
+
+.recentItem image {
+  height: 178rpx;
+  width: 178rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #eee;
+}
+
+/* 歌单列表区域 */
+.listItem {
+  display: flex;
+  width: 100%;
+  margin: 15rpx 10rpx;
+}
+
+.listItem .listCover {
+  height: 108rpx;
+  width: 108rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #eee;
+}
+
+.listItem .listInfo {
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.listItem text {
+  margin: 4rpx;
+}
+
+.listItem .listName {
+  width: 480rpx;
+  font-size: 30rpx;
+  color: #424242;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listItem .listDetail {
+  width: 500rpx;
+  font-size: 26rpx;
+  color: #aaa;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.listItem .listDetail .trackCount {
+  margin: 0;
+}
+
+.listItem .listDetail .separator {
+  margin: 0 10rpx;
+}
+
+.listItem .listDetail .playCount,
+.listItem .listDetail .creator {
+  margin: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.title {
+  margin: 10rpx 10rpx 20rpx;
+  font-size: 32rpx;
+  font-weight: 400;
+  color: #000;
+}
+
+.tip {
+  font-size: 26rpx;
+  color: #aaa;
+  height: 100rpx;
+  line-height: 100rpx;
+  text-align: center;
+}
+
+.listCount {
+  font-size: 24rpx;
+  color: #aaa;
+}

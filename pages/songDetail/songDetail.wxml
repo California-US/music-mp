@@ -1,0 +1,112 @@
+<navigation-bar barHeight="{{barHeight}}"></navigation-bar>
+<view class="songDetailContainer">
+    <image class="background" mode="center" src="{{musicInfo.al.picUrl ? musicInfo.al.picUrl + '?param=1000y1000' : ''}}" wx:if="{{musicInfo.al && musicInfo.al.picUrl}}"></image>
+    <!-- <mp-navigation-bar background="#fff" title="123"></mp-navigation-bar> -->
+    <view class="title" style="margin-top:calc(5vh + {{barHeight}}rpx);">
+        <view class="songName {{needSongMarquee ? 'marquee-mode' : ''}}">
+          <view class="marquee-wrapper">
+            <view class="marquee-content song-marquee {{needSongMarquee ? 'animate' : ''}}">
+              <text class="marquee-text">{{musicInfo.name}}<block wx:if="{{musicInfo.alia && musicInfo.alia.length > 0 && musicInfo.alia.join('')}}"><text class="songAlias">（{{musicInfo.alia.join(' / ')}}）</text></block><block wx:elif="{{musicInfo.tns && musicInfo.tns.length > 0 && musicInfo.tns.join('')}}"><text class="songAlias">（{{musicInfo.tns.join(' / ')}}）</text></block></text>
+            </view>
+          </view>
+        </view>
+        <view class="author {{needAuthorMarquee ? 'marquee-mode' : ''}}">
+          <view class="marquee-wrapper">
+            <view class="marquee-content author-marquee {{needAuthorMarquee ? 'animate' : ''}}">
+              <text class="marquee-text">{{musicInfo.ar[0].name}}<text wx:if="{{musicInfo.ar.length > 1}}" wx:for="{{musicInfo.ar}}" wx:for-index="idx" wx:key="index" wx:if="{{idx > 0}}">/{{item.name}}</text></text>
+            </view>
+          </view>
+        </view>
+    </view>
+    <image class="needle {{isNeedlePlay?'needleRotate':''}} {{isLyricsShow?'hidden':''}}" src="/static/images/song/needle.png" />
+    <swiper class="discSwiper {{isLyricsShow?'hidden':''}}" circular bindchange="swiperDisc" bindtransition="moveSwiperItem" bindanimationfinish="moveSwiperItemEnd">
+        <swiper-item class="discSwiperItem" wx:for="{{discSwiper}}" wx:key="index">
+            <view class="discContainer {{isPlay?'':'pause'}} {{switchMusicAnimationState&&discSwiperIndex==index?'discAnimation':''}}" bindtap="switchShow">
+                <image class="disc" src="/static/images/song/disc.png" />
+                <image class="musicImg" src="{{item.al && item.al.picUrl ? item.al.picUrl + '?param=1000y1000' : '/static/images/song/disc.png'}}" />
+            </view>
+        </swiper-item>
+    </swiper>
+    <!-- 歌词区域 -->
+    <scroll-view class="lyrics {{isLyricsShow?'':'hidden'}}" enable-flex scroll-y bindtap="switchShow" scroll-into-view="{{!isUserScrolling && !userScrolled ? ('t'+(lyricsIndex-4)) : ''}}" scroll-with-animation bindscroll="onLyricScroll" bindtouchstart="onLyricTouchStart" bindtouchend="onLyricTouchEnd">
+        <view class="placeHolder" id="t-3"></view>
+        <view class="placeHolder" id="t-2"></view>
+        <view class="placeHolder" id="t-1"></view>
+        <!-- 因为每句歌词对应的时间都是该句歌词结束的时间，而触发切换的刚好又是每句对应的时间，导致索引快了一句，所以lyricsIndex需要-1 -->
+        <view class="lyricsItem {{lyricsIndex-1==index?'selectedLyricsItem':''}} {{isUserScrolling && activeScrollIndex==index?'scrollActiveItem':''}}" wx:for="{{lyrics}}" wx:key="index" id="t{{index}}">
+            <view class="lyricLeft" wx:if="{{isUserScrolling && activeScrollIndex==index}}">
+                <text class="scrollTime">{{item[3]}}</text>
+            </view>
+            <view class="lyricCenter">
+                <text class="lyricText">{{item[1]}}</text>
+            </view>
+            <view class="lyricAction" data-time="{{item[0]}}" catchtap="seekToLyric" wx:if="{{isUserScrolling && activeScrollIndex==index}}">
+                <text class="iconfont icon-bofang playIcon"></text>
+            </view>
+        </view>
+        <view class="placeHolder"></view>
+        <view class="placeHolder"></view>
+        <view class="placeHolder"></view>
+        <view style="height: 29vh; width: 100%;"></view>
+    </scroll-view>
+    <!-- 喜欢、收藏、评论按钮 -->
+    <view class="buttonContainer">
+        <view class="action-btn" bindtap="like">
+            <text class="iconfont {{isLike?'icon-aixin1 like':'icon-aixin'}}"></text>
+            <text class="action-count count-like {{isLike?'like':''}}" wx:if="{{likeCount}}">{{likeCount}}</text>
+        </view>
+        <view class="action-btn" bindtap="handlecollect">
+            <text class="iconfont icon-tianjia"></text>
+        </view>
+        <view class="action-btn" bindtap="toComments">
+            <text class="iconfont icon-pinglun"></text>
+            <text class="action-count count-comment" wx:if="{{commentCount}}">{{commentCount}}</text>
+        </view>
+    </view>
+    <!-- VIP试听提示 -->
+    <view wx:if="{{isVipSong && !isVipUser && trialEnd > 0}}" class="vipTrialTip">
+        VIP歌曲试听中
+    </view>
+    <!-- 进度条区域 -->
+    <view class="progressControl">
+        <text>{{currentTime}}</text>
+        <view class="sliderWrapper">
+            <slider class="audioCurrentTimeBar" bindchange="handleSliderChange" value="{{currentWidth}}" block-size="12" activeColor="#ff6400" background-color="#dadada" />
+            <view wx:if="{{isVipSong && !isVipUser && trialEnd > 0}}" class="trialMarkers">
+                <view wx:if="{{trialStartPercent > 0}}" class="trialDot" style="left: {{trialStartPercent + '%'}}"></view>
+                <view class="trialDot" style="left: {{trialEndPercent + '%'}}"></view>
+            </view>
+        </view>
+        <text>{{durationTime}}</text>
+    </view>
+    <!-- 底部控制播放区域 -->
+    <view class="musicControl">
+        <text class="control-btn iconfont play-mode-btn play-mode-{{modestate}} {{modestate=='loop'?'icon-xunhuanbofang':modestate=='single'?'icon-danquxunhuan':'icon-suijibofang'}}" bindtap="palymode"></text>
+        <text class="control-btn iconfont icon-shangyishou" data-type="pre" bindtap="handleSwitch"></text>
+        <text bindtap="handleMusicPlay" class="control-btn iconfont {{isPlay?'icon-zanting pause-btn':'icon-bofang'}} big"></text>
+        <text class="control-btn iconfont icon-next" data-type="next" bindtap="handleSwitch"></text>
+        <text class="control-btn iconfont icon-iconsMusicyemianbofangmoshiPlayList" bindtap="showMusicList"></text>
+    </view>
+    <!-- 遮罩层 -->
+    <view class="maskLayer {{showList==58?'':'isMaskLayerShow'}}" bindtap="hideMusicList"></view>
+    <!-- 播放列表 -->
+    <view class="musicList" style="transform:translate(-50%,{{showList}}vh)">
+        <view class="musicListTitle">
+            当前播放
+            <!-- <text class="musicListLength">({{playingMusicList.length}})</text> -->
+        </view>
+        <scroll-view class="musicListSrcoll" scroll-y bindscrolltoupper="addTopDisplayList" bindscrolltolower="addBottomDisplayList" scroll-into-view="t{{scrollPosition}}">
+            <view class="musicItem {{item.id == currentMusicId ? 'active' : ''}}" wx:for="{{displayMusicList}}" wx:key="index" data-musicid="{{item.id}}" data-type="click" bindtap="handleSwitch" id="t{{index}}">
+                <view class="vipTag" wx:if="{{item.fee === 1}}">VIP</view>
+                <view class="trialTag" wx:if="{{item.fee === 1}}">试听</view>
+                <view class="nameWrap">
+                    <text class="musicName">{{item.name}}</text>
+                </view>
+                <view class="fenge">·</view>
+                <text class="author">{{item.artistNames ? item.artistNames : (item.ar.length > 1 ? (item.ar[0].name + '/' + item.ar[1].name) : item.ar[0].name)}}</text>
+                <view class="button-placeholder"></view>
+                <view class="button" catchtap="deleteMusic" data-musicid="{{item.id}}">×</view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

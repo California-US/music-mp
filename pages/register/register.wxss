@@ -1,0 +1,212 @@
+/* 基础样式 */
+page {
+  background: linear-gradient(135deg, #fff5f0 0%, #ffe8d9 100%);
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #333;
+}
+
+/* 容器样式 */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+/* 注册内容区域 */
+.register-content {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 220rpx 0 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo和标题区域 */
+.logo-section {
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.logo-section image {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 输入区域 */
+.input-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+/* 表单项 */
+.form-item {
+  width: 90%;
+  max-width: 670rpx;
+  margin-bottom: 35rpx;
+}
+
+/* 输入项标签 */
+.input-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  font-weight: 600;
+}
+
+/* 输入项容器 - 带边框 */
+.input-container {
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 20rpx;
+  padding: 0 25rpx;
+  display: flex;
+  align-items: center;
+  background: #fff;
+}
+
+/* 国家区号选择 */
+.area-selector {
+  font-size: 28rpx;
+  color: #333;
+  display: flex;
+  align-items: center;
+  padding-right: 15rpx;
+  cursor: pointer;
+}
+
+.picker-display {
+  display: flex;
+  align-items: center;
+}
+
+.area-selector .arrow {
+  font-size: 20rpx;
+  margin-left: 8rpx;
+  color: #999;
+}
+
+/* 输入框样式 */
+.input-container input {
+  flex: 1;
+  height: 90%;
+  font-size: 28rpx;
+  color: #333;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+/* 验证码区域 */
+.captcha-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* 验证码输入框 */
+.captcha-input {
+  flex: 0 0 55%;
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 20rpx;
+  padding: 0 25rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  margin-right: 15rpx;
+}
+
+.captcha-input input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+  color: #333;
+  border: none;
+  outline: none;
+}
+
+/* 验证码按钮 */
+.captcha-btn {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+  background: linear-gradient(135deg, #ff6400 0%, #fda464 100%);
+  color: #fff;
+  border-radius: 20rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 6rpx 16rpx rgba(255, 80, 0, 0.3);
+}
+
+.captcha-btn:disabled {
+  background: #ccc;
+  color: #999;
+  box-shadow: none;
+}
+
+/* 注册按钮 */
+.register-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 20rpx;
+  margin: 0;
+  background: linear-gradient(135deg, #ff6400 0%, #fda464 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 0;
+  box-shadow: 0 6rpx 16rpx rgba(255, 80, 0, 0.3);
+}
+
+/* 底部登录引导 */
+.login-section {
+  position: absolute;
+  bottom: 60rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+  padding: 20rpx 0;
+}
+
+.login-section text {
+  color: #ff6400;
+  font-weight: 500;
+  margin-left: 8rpx;
+}
+
+/* 输入框提示文本 */
+.input-placeholder {
+  font-size: 28rpx;
+  color: #999;
+}

@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 注册表单 -->
+  <view class="register-content">
+    <view class="logo-section">
+      <image src="/static/images/logo.png"></image>
+      <view class="title">创建新账号</view>
+      <view class="subtitle">加入网易云音乐，发现好音乐</view>
+    </view>
+
+    <view class="input-content">
+      <!-- 手机号码输入 -->
+      <view class="form-item">
+        <view class="input-label">手机号码</view>
+        <view class="input-container">
+          <picker 
+            class="area-selector" 
+            mode="selector" 
+            range="{{countryPickerArray}}" 
+            value="{{countryIndex}}"
+            bindchange="onCountryChange"
+          >
+            <view class="picker-display">
+              +{{countryCode}}
+              <text class="arrow">▼</text>
+            </view>
+          </picker>
+          <input type="number" placeholder="请输入手机号码" placeholder-class="input-placeholder" data-type="phone" maxlength="11" value="{{phone}}" bindinput="handleInput" />
+        </view>
+      </view>
+
+      <!-- 验证码输入 -->
+      <view class="form-item">
+        <view class="input-label">验证码</view>
+        <view class="captcha-container">
+          <view class="captcha-input">
+            <input type="number" placeholder="请输入短信验证码" placeholder-class="input-placeholder" data-type="captcha" maxlength="6" bindinput="handleInput" />
+          </view>
+          <button class="captcha-btn" bindtap="sendCaptcha" disabled="{{isCounting}}">
+            {{isCounting ? countdown + '秒后重试' : '获取验证码'}}
+          </button>
+        </view>
+      </view>
+
+      <!-- 注册按钮 -->
+      <view class="form-item">
+        <button class="register-btn" bindtap="register">立即注册</button>
+      </view>
+    </view>
+
+    <!-- 底部登录引导 -->
+    <view class="login-section">
+      已有账号?
+      <text bindtap="goLogin" style="color: #ff6400;">立即登录</text>
+    </view>
+  </view>
+</view>

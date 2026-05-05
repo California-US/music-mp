@@ -1,0 +1,111 @@
+<view class="personalContainer">
+  <view class="cover-container-scroll" style="width: 100%;">
+    <view class="cover-container">
+      <!-- 用户信息卡片 -->
+      <view class="personalContent">
+        <view class="user-info">
+          <image class="avatar" src="{{userInfo.avatarUrl}}" bindtap="previewImage" lazy-load></image>
+          <text class="nickname">{{userInfo.nickname}}</text>
+        </view>
+        <view class="stats-row">
+          <view class="stat-item">
+            <text class="stat-num">{{userDetail[2]}}</text>
+            <text class="stat-label">关注</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-num">{{userDetail[3]}}</text>
+            <text class="stat-label">粉丝</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-num">Lv.{{userDetail[0]}}</text>
+            <text class="stat-label">等级</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-num">{{userDetail[4]}}</text>
+            <text class="stat-label">小时</text>
+          </view>
+        </view>
+      </view>
+      <!-- 个人内容区域 -->
+      <view class="personalContent">
+        <!-- 最近播放记录 -->
+        <view class="recentPlay">
+          <text class="title">最近播放</text>
+          <text class="listCount">{{'（累计听歌'+userDetail[1]+'首）'}}</text>
+          <!-- 一周内有播放记录显示区域 -->
+          <scroll-view class="recentScorll" wx:if="{{recentPlayList.length>0}}" scroll-x enable-flex>
+            <view class="recentItem" wx:for="{{recentPlayList}}" wx:key="index" bindtap="toSongDetail" data-musicid="{{item.song.id}}">
+              <image src="{{item.song.al.picUrl}}?param=178y178" lazy-load mode="aspectFill"></image>
+              <text>{{item.song.name}}</text>
+            </view>
+          </scroll-view>
+          <!-- 一周内无播放记录显示区域 -->
+          <view class="personalContent tip" wx:else>
+            "{{userInfo.nickname}}"最近一周暂无播放记录
+          </view>
+        </view>
+      </view>
+
+      <!-- 我喜欢的音乐 -->
+      <view class="personalContent">
+        <view class="title">
+          <text>我喜欢的音乐</text>
+          <text class="listCount"> （被收藏{{myFavoriteList[0].subscribedCount}}次）</text>
+        </view>
+        <view class="listItem" bindtap="toMusicList" data-musiclistid="{{myFavoriteList[0].id}}">
+          <image class="listCover" src="{{myFavoriteList[0].coverImgUrl}}" lazy-load mode="aspectFill"></image>
+          <view class="listInfo">
+            <text class="listName">{{myFavoriteList[0].name}}</text>
+            <view class="listDetail">
+              <text class="trackCount">{{myFavoriteList[0].trackCount}}首</text>
+              <text class="separator"> · </text>
+              <text class="playCount">播放{{myFavoriteList[0].playCount>10000?(myFavoriteList[0].playCount/10000|0)+'万次':myFavoriteList[0].playCount+'次'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 创建歌单 -->
+      <view class="personalContent created">
+        <view class="title">
+          <text>创建的歌单</text>
+          <text class="listCount"> （{{createdList.length}}个）</text>
+        </view>
+        <view class="listItem" wx:for="{{createdList}}" wx:key="index" bindtap="toMusicList" data-musiclistid="{{item.id}}">
+          <image class="listCover" src="{{item.coverImgUrl}}?param108y108" lazy-load mode="aspectFill"></image>
+          <view class="listInfo">
+            <text class="listName">{{item.name}}</text>
+            <view class="listDetail">
+              <text class="trackCount">{{item.trackCount}}首</text>
+              <text class="separator"> · </text>
+              <text class="playCount">播放{{item.playCount>10000?(item.playCount/10000|0)+'万次':item.playCount+'次'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 收藏歌单 -->
+      <view class="personalContent created">
+        <view class="title">
+          <text>收藏的歌单</text>
+          <text class="listCount"> （{{collectedList.length}}个）</text>
+        </view>
+        <view class="listItem" wx:for="{{collectedList}}" wx:key="index" bindtap="toMusicList" data-musiclistid="{{item.id}}">
+          <image class="listCover" src="{{item.coverImgUrl}}" lazy-load mode="aspectFill"></image>
+          <view class="listInfo">
+            <text class="listName">{{item.name}}</text>
+            <view class="listDetail">
+              <text class="trackCount">{{item.trackCount}}首</text>
+              <text class="separator"> · </text>
+              <text class="creator">{{item.creator.nickname}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- 退出登录 -->
+      <view class="personalContent logOutBtn" style="margin-bottom: 12vh" bindtap="logOut">退出登录</view>
+    </view>
+  </view>
+</view>
+<!-- 底部控制栏 -->
+<bottomControl></bottomControl>

@@ -1,0 +1,62 @@
+<view class="bottomControl">
+  <swiper class="bottomControlSwiper" wx:if="{{displayMusicList.length!==0}}" circular bindchange="changeMusic" data-type="swiper" current="{{playingMusicCurrent}}">
+    <swiper-item class="bottomControlSwiperItem" wx:for="{{displayMusicList}}" wx:key="index" bindtap="toSongDetail" data-song="{{item.id}}" data-musiclist="{{musicListId}}">
+      <view class="cover">
+        <image class="musicCover" src="{{item.al.picUrl}}?param=100y100" mode=" "></image>
+      </view>
+      <view class="musicInfo">
+        <view class="marquee-container {{needMarquee ? 'marquee-mode' : ''}}">
+          <view class="marquee-wrapper">
+            <view class="marquee-content {{needMarquee ? 'animate' : ''}} {{needMarquee && !isPlay ? 'paused' : ''}}">
+              <view class="marquee-item">
+                <text class="marquee-text">{{item.nameWithAlias ? item.nameWithAlias : item.name}}</text>
+                <text class="marquee-fenge">-</text>
+                <text class="marquee-author">{{item.artistNames ? item.artistNames : (item.ar && item.ar.length > 1 ? (item.ar[0].name + '/' + item.ar[1].name) : (item.ar && item.ar[0] ? item.ar[0].name : ''))}}</text>
+              </view>
+              <block wx:if="{{needMarquee}}">
+                <view class="marquee-gap"></view>
+                <view class="marquee-item">
+                  <text class="marquee-text">{{item.nameWithAlias ? item.nameWithAlias : item.name}}</text>
+                  <text class="marquee-fenge">-</text>
+                  <text class="marquee-author">{{item.artistNames ? item.artistNames : (item.ar && item.ar.length > 1 ? (item.ar[0].name + '/' + item.ar[1].name) : (item.ar && item.ar[0] ? item.ar[0].name : ''))}}</text>
+                </view>
+              </block>
+            </view>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view class="bottomControlSwiper" wx:if="{{displayMusicList.length==0}}">
+    <view class="musicInfo">
+      <text class="musicName">暂无播放</text>
+    </view>
+  </view>
+  <view class="controlButton">
+    <!-- <text bindtap="handleMusicPlay" class="iconfont {{isPlay?'icon-zanting':'icon-bofang'}}"></text> -->
+    <text bindtap="handleMusicPlay" class="iconfont {{isPlay?'icon-zanting':'icon-bofang'}}"></text>
+    <text bindtap="showMusicList" class="iconfont icon-iconsMusicyemianbofangmoshiPlayList"></text>
+  </view>
+</view>
+<!-- 遮罩层 -->
+<view class="maskLayer {{showList==58?'':'isMaskLayerShow'}}" bindtap="hideMusicList" catchtouchmove="true"></view>
+<!-- 播放列表 -->
+<view class="musicList {{showList==58?'':'isListShow'}}" catchtouchmove="true">
+  <view class="musicListTitle">
+    当前播放
+    <!-- <text class="musicListLength">({{playingMusicList.length}})</text> -->
+  </view>
+  <scroll-view class="musicListSrcoll" scroll-y scroll-anchoring bindscrolltoupper="addTopDisplayList" bindscrolltolower="addBottomDisplayList" scroll-into-view="t{{scrollPosition}}">
+    <view class="musicItem {{item.id == currentMusicId ? 'active' : ''}}" wx:for="{{showListData}}" wx:key="index" data-index="{{index}}" data-musicid="{{item.id}}" data-type="click" bindtap="changeMusic" id="t{{index}}">
+      <view class="vipTag" wx:if="{{item.fee === 1}}">VIP</view>
+      <view class="trialTag" wx:if="{{item.fee === 1}}">试听</view>
+      <view class="nameWrap">
+          <text class="musicName">{{item.name}}</text>
+      </view>
+      <view class="fenge">·</view>
+      <text class="author">{{item.artistNames ? item.artistNames : (item.ar.length > 1 ? (item.ar[0].name + '/' + item.ar[1].name) : item.ar[0].name)}}</text>
+      <view class="button-placeholder"></view>
+      <view class="button" catchtap="deleteMusic" data-musicid="{{item.id}}">×</view>
+    </view>
+  </scroll-view>
+</view>
