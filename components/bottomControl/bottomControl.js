@@ -188,10 +188,10 @@ Component({
     // 处理音乐的播放与暂停
     handleMusicPlay(e) {
       this.backgroundAudioManager = wx.getBackgroundAudioManager();
-      if (playingMusicList.length == 0) {
+      if (playingMusicList.length === 0) {
         return
       }
-      if (this.data.isPlay == true) {
+      if (this.data.isPlay === true) {
         this.backgroundAudioManager.pause()
       } else {
         if (this.backgroundAudioManager.src) {

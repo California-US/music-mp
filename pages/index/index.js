@@ -78,7 +78,7 @@ Page({
     
     // 设置开屏动画显示时间
     setTimeout(() => {
-      if (this.data.isStartShow == true) {
+      if (this.data.isStartShow === true) {
         this.setData({
           isStartShow: false
         })

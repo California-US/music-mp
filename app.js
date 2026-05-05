@@ -21,19 +21,12 @@ App({
 
   // songDetail在退出前调用 以获得songDetail中的数据
   getExitInfo() {
-      // 获取songDetail保存的exitInfo数组
       if (wx.getStorageSync('exitInfo')) {
           let exitInfo = wx.getStorageSync('exitInfo');
-          let musicListId = exitInfo[0];
-          let isPlay = exitInfo[1];
-          let playingMusicIndex = exitInfo[2];
-          let playingMusicList = exitInfo[3];
-          this.setData({
-              musicListId,
-              isPlay,
-              playingMusicIndex,
-              playingMusicList,
-          })
+          this.globalData.musicListId = exitInfo[0];
+          this.globalData.isPlay = exitInfo[1];
+          this.globalData.playingMusicIndex = exitInfo[2];
+          this.globalData.playingMusicList = exitInfo[3];
       }
   },
 })
